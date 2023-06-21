@@ -134,13 +134,6 @@ PORT=8081 ./myss -h 127.0.0.1 -p 9092
 ```
 This starts the service instances on ports 8080 and 8081, respectively, and the Ringpop instances on ports 9091 and 9092.
 
-### Unit test
-To run unit tests for go scheduler, you can use the following commands:
-```
-go test -v -coverpkg=./... -coverprofile=profile.cov ./...
-go tool cover -func profile.cov
-```
-
 ## Configuration
 
 To configure the service, you can use the following options:
