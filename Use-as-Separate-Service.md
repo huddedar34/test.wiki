@@ -32,8 +32,7 @@ The API will respond with the created app's details in JSON format.
     "data": {
         "appId": "test",
         "partitions": 5,
-        "active": true,
-        "configuration": {}
+        "active": true
     }
 }
 ```
