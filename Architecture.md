@@ -11,8 +11,8 @@ The Go Scheduler service consists of three major components - http service layer
 ## Service Layer
 The service layer in the Scheduler service handles all REST traffic. It provides a web interface and exposes various endpoints for interacting with the service. Some of the important endpoints include:
 
-- Register Client: This endpoint allows administrators to register a new client. A client represents a tenant, which is another service running its use case on the Go Scheduler service. Each client is registered with a unique ID.
-- Schedule Endpoints: The service layer includes endpoints for creating schedules, cancelling schedules, checking status of the schedules, reconciling schedules etc. These endpoints are accessible only to registered clients.
+- **Register Client:** This endpoint allows administrators to register a new client. A client represents a tenant, which is another service running its use case on the Go Scheduler service. Each client is registered with a unique ID.
+- **Schedule Endpoints:** The service layer includes endpoints for creating schedules, cancelling schedules, checking status of the schedules, reconciling schedules etc. These endpoints are accessible only to registered clients.
 
 ## Datastore
 The Scheduler service utilizes Cassandra as the datastore. It stores the following types of data:
@@ -69,11 +69,11 @@ Go-Scheduler has traditionally been used to handle one-time scheduling needs, wh
 ### Design Rationale
 The introduction of recurring schedules required distinguishing between one-time schedules and recurring ones. To accomplish this, new tables were added to our Cassandra database to handle recurring schedules: recurring_schedules_by_id, recurring_schedules_by_partition, and recurring_schedule_runs.
 
-**recurring_schedules_by_id**: As the name suggests, this table stores details of the recurring schedule, indexed by the schedule id. This allows for the retrieval and deletion of schedule details given a schedule id.
+- **recurring_schedules_by_id**: As the name suggests, this table stores details of the recurring schedule, indexed by the schedule id. This allows for the retrieval and deletion of schedule details given a schedule id.
 
-**recurring_schedules_by_partition**: This table indexes data based on the partition id. Each poller is assigned an id on startup, and during each run, it selects crons whose partition id matches with its own.
+- **recurring_schedules_by_partition**: This table indexes data based on the partition id. Each poller is assigned an id on startup, and during each run, it selects crons whose partition id matches with its own.
 
-**recurring_schedule_runs**: This table maintains the various system-generated schedules and their corresponding mapping to the parent recurring schedule. The data is indexed on parent_schedule_id so that given a schedule id, the system can fetch all the runs corresponding to the recurring schedule.
+- **recurring_schedule_runs**: This table maintains the various system-generated schedules and their corresponding mapping to the parent recurring schedule. The data is indexed on parent_schedule_id so that given a schedule id, the system can fetch all the runs corresponding to the recurring schedule.
 
 The schema for these Cassandra tables can be found in the Go-Scheduler source code, linked [here](https://chat.openai.com/?model=gpt-4#).
 
