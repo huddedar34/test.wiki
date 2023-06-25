@@ -76,7 +76,7 @@ func main() {
  }
 ```
 
-# Create Cron Schedule (Go Module)
+# Create Cron Schedule
 Make sure to create Athena app before creating any Cron Schedules
 ```go
 package main
@@ -120,7 +120,7 @@ func main() {
  }
 ```
 
-# Check Schedule Status (Go Module)
+# Check Schedule Status
 
 ```go
 package main
@@ -149,7 +149,7 @@ func main() {
  }
 ```
 
-# Customizable Callback (Go Module)
+# Customizable Callback
 Using `FooBarCallback` defined earlier
 
 ```go
