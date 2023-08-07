@@ -1,5 +1,5 @@
 ## High level Diagram
-![Go Scheduler Architecture](./docs/images/go_scheduler_arch.png)
+![Go Scheduler Architecture](https://github.com/huddedar34/test/blob/main/docs/images/go_scheduler_arch.png)
 
 The Go Scheduler service consists of three major components - http service layer, poller cluster and datastore.
 
