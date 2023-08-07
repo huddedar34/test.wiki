@@ -30,8 +30,8 @@ go build .
 ```
 5. Start multiple instances of service using following commands:
 ```shell
-PORT=8080 ./myss -h 127.0.0.1 -p 9091 -conf=./conf/conf.json
-PORT=8081 ./myss -h 127.0.0.1 -p 9092 -conf=./conf/conf.json
+PORT=8080 ./goscheduler -h 127.0.0.1 -p 9091 -conf=./conf/conf.json
+PORT=8081 ./goscheduler -h 127.0.0.1 -p 9092 -conf=./conf/conf.json
 ```
 This starts the service instances on ports 8080 and 8081, respectively, and the Ringpop instances on ports 9091 and 9092.
 
