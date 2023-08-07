@@ -7,8 +7,8 @@ package main
 import (
 	"fmt"
 	"time"
-	sch "github.com/example/goScheduler/scheduler"
-	"github.com/example/goScheduler/store"
+	sch "github.com/myntra/goscheduler/scheduler"
+	"github.com/myntra/goscheduler/store"
 )
 
 func main() {
@@ -40,8 +40,8 @@ package main
 import (
 	"fmt"
 	"time"
-	sch "github.com/example/goScheduler/scheduler"
-	"github.com/example/goScheduler/store"
+	sch "github.com/myntra/goscheduler/scheduler"
+	"github.com/myntra/goscheduler/store"
 )
 
 func main() {
@@ -84,8 +84,8 @@ package main
 import (
 	"fmt"
 	"time"
-	sch "github.com/example/goScheduler/scheduler"
-	"github.com/example/goScheduler/store"
+	sch "github.com/myntra/goscheduler/scheduler"
+	"github.com/myntra/goscheduler/store"
 )
 
 func main() {
@@ -128,8 +128,8 @@ package main
 import (
 	"fmt"
 	"time"
-	sch "github.com/example/goScheduler/scheduler"
-	"github.com/example/goScheduler/store"
+	sch "github.com/myntra/goscheduler/scheduler"
+	"github.com/myntra/goscheduler/store"
 )
 
 func main() {
