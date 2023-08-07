@@ -1,6 +1,4 @@
-## API Headers
-
-For all GoScheduler APIs, the following headers are enough:
+Goscheduler provides an extensive collection of API endpoints, designed to enable comprehensive control and seamless interaction with its scheduling functionalities. For all interactions with GoScheduler's APIs, the following headers should be included:
 
 | Header-Type | Value |
 |-------------|-------|
@@ -10,71 +8,64 @@ For all GoScheduler APIs, the following headers are enough:
 **Note:** Authentication is not required.
 
 
-## 1. HealthCheck API
-This API is used to perform a health check or status check for the server.It checks whether the service is up and running.
+# HealthCheck
+**Endpoint**: `GET /goscheduler/healthcheck`
 
-This function provides a simple health check endpoint for the server, indicates the server's status to the client.
+**Description**: This API is used to perform a health check or status check for the server. It checks whether the service is up and running.
 
-### Method: GET
-```
-http://localhost:8080/goscheduler/healthcheck
-```
-
-### Curl
-
+**Curl**:
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/healthcheck'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ``` json
 {
     "statusMessage": "Success"
 }
 ```
-### Sample Error Response: 404
+
+**Sample Error Response**: 404
 ```json
 {
     "statusMessage": "Fail"
 }
 ```
 
-## 2. Register App
-This API handles the registration of an application. It receives a JSON payload containing the application information, inserts the application and its entities into the database, and returns an appropriate response indicating the registration status.
+# Register App
+**Endpoint**: `POST /goscheduler/apps`
 
+**Description**: This API handles the registration of client applications.
 
-1. Check if the `AppId` field in the `payload` is empty. If it is empty, it records the registration failure and returns an appropriate response indicating that the AppId cannot be empty.
-
-2. If the `Partitions` field in the `payload` is zero, it assigns the default count from the service's configuration.
-3. If the `active` parameter is "TRUE", it represents that it is an active app and if it is "FALSE", it represents a deactivated app.
-
-### Method: POST
-```
-http://localhost:8080/goscheduler/apps
-```
-### Body (**raw**)
+**Request Payload**:
 
 ```json
 {
-	"appId": "revamp",
-	"partitions": 2,
-        "active": true
+  "appId": "string",
+  "partitions": "integer",
+  "active": "boolean"
 }
 ```
-### Curl
+
+**Body Parameters**:
+- `appId`: (string) The unique identifier for the application. This field cannot be empty.
+- `partitions`: (integer) The number of partitions. If set to zero, the default count from the service's configuration will be assigned.
+- `active`: (boolean) Represents the activation status of the app. If `true`, it represents an active app; if `false`, it represents a deactivated app.
+
+**Curl**:
 
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/apps' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --data-raw '{
-	"appId": "athena",
+	"appId": "revamp",
 	"partitions": 2,
         "active": true
 }'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -91,7 +82,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps' \
 }
 ```
 
-### Sample Error Response: 400
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -102,34 +93,28 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps' \
 }
 ```
 
-## 3. Get Apps API
-This API retrieves information about multiple apps based on "app_id" query parameter. If there is no "app_id" present in the request, it retrieves all the apps with its status.
+## Get Apps
 
-If the status of "active" parameter is "TRUE", it represents that it is an active app and if it is "FALSE", it represents a deactivated app.
-### Method: GET
-```bash
-http://localhost:8080/goscheduler/apps
-```
+**Endpoint**: `GET /goscheduler/apps`
 
-If we want to retrieve information about a specific app, we can add the "app_id" parameter as a query param.
+**Description**: This API retrieves information about multiple apps based on the `app_id` query parameter. If there is no `app_id` present in the request, it retrieves all the apps.
 
+**Query Params**:
 
-### Query Params
+| Param  | Description                                      | Type of Value | Sample value |
+|--------|--------------------------------------------------|---------------|--------------|
+| app_id | The ID of the app for which the schedule is created | String      | revamp       |
 
-|Param| Description                                             | Type of Value |Sample value|
-|---|---------------------------------------------------------|--------|---|
-|app_id| The ID of the app for which the schedule is created | String | revamp |
-
-
-### Curl
+**Curl**:
 
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/apps?app_id=revamp' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' \ 
+--header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
+
 ```json
 {
     "status": {
@@ -155,22 +140,13 @@ curl --location --request GET 'http://localhost:8080/goscheduler/apps?app_id=rev
 }
 ```
 
-## 4. Create Schedule HttpCallback API
-This API creates a schedule based on the data provided in the request body.
+## Create One-time Schedule
 
-Based on the appId present in the payload of the API, it handles different error scenarios.
+**Endpoint**: `POST /goscheduler/schedules`
 
-1. **If the app is not found** - It records a create failure, handles the **error indicating an invalid app ID**, and returns an appropriate response.
-2. If there is **an error while fetching the app -** it records a create failure, **handles the data fetch failure error.**
-3. If the **app ID is empty -** it records a create failure, handles the **error indicating an invalid app ID.**
-4. If the **app is not active -** it records a create failure, handles **the error indicating a deactivated app.**
+**Description**: This API creates a schedule based on the data provided in the request body.
 
-### Method: POST
-```
-http://localhost:8080/goscheduler/schedules
-```
-
-### Body (**raw**)
+**Request Payload**:
 
 ```json
 {
@@ -190,8 +166,17 @@ http://localhost:8080/goscheduler/schedules
     }
 }
 ```
-### Curl
 
+**Body Parameters**:
+
+- `appId`: (string) The unique identifier for the application. This field cannot be empty.
+- `payload`: (string) The payload data for the schedule.
+- `scheduleTime`: (integer) The epoch time for the callback. Epoch cannot be of past time.
+- `callback`: (object) Contains details about the HTTP callback:
+   - `type`: (string) The type of callback, e.g., "http".
+   - `details`: (object) Contains the URL, method, and headers for the HTTP callback.
+
+**Curl**:
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 --header 'Content-Type: application/json' \
@@ -214,8 +199,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }'
 ```
 
-### Sample Success Response: 200
-
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -246,8 +230,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }
 ```
 
-
-### Sample Error Response: 400
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -258,17 +241,14 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }
 ```
 
-## 5. Create Cron-Schedule API
 
-The purpose of this API is to create a cron schedule based on the cron expression provided in the request body.
+## Create Cron-Schedule
 
-To create a cron schedule, you will first have to register the **Athena** app.
+**Endpoint**: `POST /goscheduler/schedules`
 
-### Method: POST
-```
-http://localhost:8080/goscheduler/schedules
-```
-### Body (**raw**)
+**Description**: The purpose of this API is to create a cron schedule based on the cron expression provided in the request body. To create a cron schedule, the `Athena` app must be registered.
+
+**Request Payload**:
 
 ```json
 {
@@ -289,7 +269,17 @@ http://localhost:8080/goscheduler/schedules
 }
 ```
 
-### curl
+**Body Parameters**:
+
+- `appId`: (string) The unique identifier for the application. This field cannot be empty.
+- `payload`: (string) The payload data for the schedule.
+- `cronExpression`: (string) The cron expression for scheduling. [Supported cron expressions](https://github.com/huddedar34/test/wiki/Use-as-Separate-Service#create-cron-schedule) 
+- `callback`: (object) Contains details about the HTTP callback:
+   - `type`: (string) The type of callback, e.g., "http".
+   - `details`: (object) Contains the URL, method, and headers for the HTTP callback.
+
+**Curl**:
+
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 --header 'Content-Type: application/json' \
