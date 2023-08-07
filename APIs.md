@@ -418,7 +418,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/crons/schedules
 }
 ```
 
-## Get Schedule API
+# Get Schedule API
 
 **Endpoint**: `GET /goscheduler/schedules/{scheduleId}`
 
@@ -480,7 +480,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b
 }
 ```
 
-## Get Schedules with all runs API
+# Get Schedules with all runs API
 
 **Endpoint**: `GET /goscheduler/schedules/{scheduleId}/runs?when=future&size=1`
 
