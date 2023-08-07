@@ -346,39 +346,35 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }
 ```
 
-## 6. Get Cron-Schedules API
-This HTTP endpoint retrieves cron schedules based on the provided parameters - app_id and status.
+## Get Cron-Schedules
 
-The various values of "STATUS" can be -
+**Endpoint**: `GET /goscheduler/crons/schedules?app_id=revamp`
 
-|Status| Description |
-|----|-------------|
-|SCHEDULED|Represents the schedule is scheduled |
-|DELETED| Represents the schedule is deleted |
-|SUCCESS| Represents the schedule is successfully run | 
-|FAILURE| Represents the schedule is failed |
-|MISS| Represents the schedule was not triggered |
+**Description**: This HTTP endpoint retrieves cron schedules based on the provided parameters - `app_id` and `status`. The various values of `STATUS` can be:
 
-### Method: POST
-```
-http://localhost:8080/goscheduler/crons/schedules?app_id=revamp
-```
-### Query Params
+| Status     | Description                              |
+|------------|------------------------------------------|
+| SCHEDULED  | Represents the schedule is scheduled     |
+| DELETED    | Represents the schedule is deleted       |
+| SUCCESS    | Represents the schedule is successfully run |
+| FAILURE    | Represents the schedule is failed        |
+| MISS       | Represents the schedule was not triggered |
 
+**Query Params**:
 
-|Param| Description                                              | Type of Value | Example         |
-|---|----------------------------------------------------------|--------|-----------------|
-|app_id| The ID of the app for which the cron schedule is created | string | revamp |
+| Param  | Description                                         | Type of Value | Example |
+|--------|-----------------------------------------------------|---------------|---------|
+| app_id | The ID of the app for which the cron schedule is created | string       | revamp  |
 
-### curl
+**Curl**:
+
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/crons/schedules?app_id=revamp&status=SCHEDULED' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' 
+--header 'Accept: application/json'
 ```
 
-
-### Sample Success Response:
+**Sample Success Response**: 200
 ```json
 {
   "status": {
@@ -410,7 +406,8 @@ curl --location --request GET 'http://localhost:8080/goscheduler/crons/schedules
   ]
 }
 ```
-### Sample Error response
+
+**Sample Error Response**: 404
 ```json
 {
     "status": {
@@ -421,23 +418,24 @@ curl --location --request GET 'http://localhost:8080/goscheduler/crons/schedules
 }
 ```
 
-## 7. Get Schedule API
-This API retrieves a schedule by its ID, handles different retrieval scenarios, and returns the appropriate response with the retrieved schedule or error information.
+## Get Schedule API
 
-### Method: GET
-```
-http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c
-```
+**Endpoint**: `GET /goscheduler/schedules/{scheduleId}`
 
-### Curl
+**Description**: This API retrieves a schedule by its ID, handles different retrieval scenarios, and returns the appropriate response with the retrieved schedule or error information.
+
+**Path Parameters**:
+- `scheduleId`: (string) The unique identifier for the schedule.
+
+**Curl**:
 
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' 
+--header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -471,7 +469,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b
 }
 ```
 
-### Sample Error Response: 404
+**Sample Error Response**: 404
 ```json
 {
     "status": {
@@ -482,32 +480,31 @@ curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b
 }
 ```
 
-## 8. Get Schedules with all runs API
-This API retrieves the runs of a schedule (execution instances) of a schedule based on the schedule's ID. 
-It handles different retrieval scenarios, and returns the appropriate response with the retrieved runs or error information.
+## Get Schedules with all runs API
 
-If no runs are found, it logs an info message, records the successful retrieval, handles the data not found error, and returns an appropriate response.
+**Endpoint**: `GET /goscheduler/schedules/{scheduleId}/runs?when=future&size=1`
 
-### Method: GET
-```
-http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c/runs?when=future&size=1
-```
+**Description**: This API retrieves the runs of a schedule (execution instances) based on the schedule's ID.
 
-### Query Params
+**Path Parameters**:
+- `scheduleId`: (string) The unique identifier for the schedule.
 
-|Param| Description                         | Type of Value | Example     |
-|---|-------------------------------------|---------------|-------------|
-|when| time-frame                          | string        | past/future |
-|size| number of results we want to fetch| int| 1           |
+**Query Params**:
 
-### Curl
+| Param | Description                          | Type of Value | Example     |
+|-------|--------------------------------------|---------------|-------------|
+| when  | time-frame                           | string        | past/future |
+| size  | number of results we want to fetch   | int           | 1           |
+
+**Curl**:
+
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c/runs?when=future&size=1' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' 
+--header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -586,7 +583,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b
 }
 ```
 
-### Sample Error Response: 404
+**Sample Error Response**: 404
 ```json
 {
     "status": {
