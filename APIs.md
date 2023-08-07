@@ -93,7 +93,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps' \
 }
 ```
 
-## Get Apps
+# Get Apps
 
 **Endpoint**: `GET /goscheduler/apps`
 
@@ -140,7 +140,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/apps?app_id=rev
 }
 ```
 
-## Create One-time Schedule
+# Create One-time Schedule
 
 **Endpoint**: `POST /goscheduler/schedules`
 
@@ -242,7 +242,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 ```
 
 
-## Create Cron-Schedule
+# Create Cron-Schedule
 
 **Endpoint**: `POST /goscheduler/schedules`
 
@@ -302,7 +302,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -335,7 +335,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }
 ```
 
-### Sample Error Response: 400
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -346,7 +346,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/schedules' \
 }
 ```
 
-## Get Cron-Schedules
+# Get Cron-Schedules
 
 **Endpoint**: `GET /goscheduler/crons/schedules?app_id=revamp`
 
