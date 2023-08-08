@@ -594,47 +594,37 @@ curl --location --request GET 'http://localhost:8080/goscheduler/schedules/1497b
 }
 ```
 
-## 9. Get Paginated Schedules by appId API
-This API get all the schedules associated with a specific application ID based on time range and status in a paginated way.
+# Get Paginated Schedules by appId API
 
-It throws an error if the application Id is not registered, or if the application details are not fetched successfully.
+**Endpoint**: `GET /goscheduler/apps/{appId}/schedules`
 
-It handles different scenarios based on the parsed query parameters:
+**Description**: This API retrieves all the schedules associated with a specific application ID based on time range and status in a paginated way. It handles various scenarios, including error parsing, invalid data, and time range constraints, and returns the appropriate response with the retrieved schedules or error information.
 
-1. If there is an error parsing the query parameters, it handles the invalid data error and returns an appropriate response.
-2. If the `size` parameter is less than 0, it handles the invalid data error.
-3. If the `endTime` of the `timeRange` is before the `startTime`, it handles the invalid data error.
-4. If the time range is greater than a predefined number of days (30 days in this case), it handles the invalid data error and returns an appropriate response.
-5. If the query parameters are successfully parsed, the function calls the `GetPaginatedSchedules` method of the `scheduleDao` to retrieve paginated schedules based on the application ID and other parameters.
+**Path Parameters**:
+- `appId`: (string) The unique identifier for the application.
 
+**Query Params**:
 
-### Method: GET
-```
-http://localhost:8080/goscheduler/apps/revamp/schedules
-```
-### Query Params
+| Param                  | Description                                                        | Type of Value | Example                 |
+|------------------------|--------------------------------------------------------------------|---------------|-------------------------|
+| size                   | number of results we want to fetch                                 | int           | 5                       |
+| start_time             | start time of the range to fetch all schedules                     | string        | 2023-06-28 10:00:00      |
+| end_time               | end time of the range to fetch all schedules                       | string        | 2023-07-02 12:00:00      |
+| continuationToken      | token to fetch the next set of schedules                           | string        | 19000474657374000004000000 |
+| continuationStartTime  | startTime from where we continue fetching next set of schedules    | long          | 1687930200               |
+| status                 | status type of the schedules we want to fetch                      | string        | ERROR                    |
 
+**Note**: ContinuationToken and continuationStartTime are generated after the first call; they are not needed for the first-time API call.
 
-| Param | Description                                    | Type of Value | Example         |
-|-------|------------------------------------------------|---------------|-----------------|
-| size  | number of results we want to fetch             | int           | 5               |
-| start_time  | start time of the range to fetch all schedules | string        | 2023-06-28 10:00:00              |
-| end_time  | end time of the range to fetch all schedules   | string        | 2023-07-02 12:00:00              |
-| continuationToken  | token to fetch the next set of schedules       | string        | 19000474657374000004000000 |
-| continuationStartTime  | startTime from where we continue fetching next set of schedules | long             | 1687930200               |
-| status  | status type of the schedules we want to fetch  | string        | ERROR               |
+**Curl**:
 
-
-**Note** : ContinuationToken and continuationStartTime are generated after the first call, it's not needed for the first time api call.
-
-### Curl
 ```bash
 curl --location --request GET 'http://localhost:8080/goscheduler/apps/revamp/schedules?size=5&start_time=2023-06-28 10:00:00&status=SUCCESS&end_time=2023-07-02 12:00:00' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 
 ```json
 {
@@ -693,7 +683,7 @@ curl --location --request GET 'http://localhost:8080/goscheduler/apps/revamp/sch
 }
 ```
 
-### Sample Error Response: 400
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -704,22 +694,24 @@ curl --location --request GET 'http://localhost:8080/goscheduler/apps/revamp/sch
 }
 ```
 
-## 10. Deactivate App API
-This API handles the deactivation of an application by updating its active status to "false" in the database, deactivating the application in the supervisor, and returning an appropriate response indicating the deactivation status.
-On deactivation, all the pollers will be stopped, so no new schedules could be created and no schedules will be triggered.
-### Method: POST
-```
-http://localhost:8080/goscheduler/apps/revamp/deactivate
-```
+# Deactivate App API
 
-### Curl
+**Endpoint**: `POST /goscheduler/apps/{appId}/deactivate`
+
+**Description**: This API handles the deactivation of an application by updating its active status to `false` in the apps table. On deactivation, all the pollers will be stopped, so no new schedules could be created and no schedules will be triggered.
+
+**Path Parameters**:
+- `appId`: (string) The unique identifier for the application.
+
+**Curl**:
+
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/deactivate' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' 
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -734,7 +726,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/de
     }
 }
 ```
-### Sample Error Resonse: 400
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -745,23 +737,24 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/de
 }
 ```
 
-## 11. Activate App API
-This API handles the activation of an application by updating its active status in the database, activating the application in the supervisor, and returning an appropriate response indicating the activation status.
+# Activate App API
 
-It checks if the `Active` field of the application is already set to `true`. If it is `true`, it records the activation failure and returns an appropriate response indicating that the app is already activated.
-### Method: POST
-```
-http://localhost:8080/goscheduler/apps/revamp/activate
-```
+**Endpoint**: `POST /goscheduler/apps/{appId}/activate`
 
-### Curl
+**Description**: This API handles the activation of an application by updating its active status in the database. It checks if the `Active` field of the application is already set to `true`. If it is `true`, it records the activation failure and returns an appropriate response indicating that the app is already activated.
+
+**Path Parameters**:
+- `appId`: (string) The unique identifier for the application.
+
+**Curl**:
+
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/activate' \
 --header 'Content-Type: application/json' \
---header 'Accept: application/json' 
+--header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -776,7 +769,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/ac
     }
 }
 ```
-### Sample Error Response: 4XX
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -786,7 +779,7 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/ac
     }
 }
 ```
-
+**Sample Error Response**: 400
 ```json
 {
     "status": {
@@ -797,39 +790,35 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/ac
 }
 ```
 
-## 12. Reconcile/Bulk Action API
-This API gets all the schedules of an app in bulk based on time range and status.
+# Reconcile/Bulk Action API
 
-This HTTP endpoint that handles bulk actions for schedules of an app based on status.
+**Endpoint**: `POST /goscheduler/apps/{appId}/bulk-action/{actionType}`
 
-Based on `actionType`, it performs the following actions:
+**Description**: This API gets all the schedules of an app in bulk based on time range and status. It handles bulk actions for schedules of an app based on status. Depending on the `actionType`, it performs specific actions:
+- If `actionType` is `reconcile`, it retriggers all the schedules of an app again.
+- If `actionType` is `Delete`, it deletes all the schedules of the app in bulk.
+- If the `actionType` is invalid, it handles the error and returns an appropriate response indicating the invalid action type.
+The end time of the time range should be before the start time, and the duration of the time range should not exceed the maximum allowed period.
 
-- If it is `reconcile`, it retriggers all the schedules of an app again. If it is `Delete`, it deletes all the schedules of the app in bulk.
-- If the `actionType` is invalid, handle the error and return an appropriate response indicating the invalid action type.
+**Path Parameters**:
+- `appId`: (string) The unique identifier for the application.
+- `actionType`: (string) The type of action to perform (`reconcile` or `Delete`).
 
-It parses the request to extract the time range and status parameters. The end time of the time range should be before the start time and the duration of the time range should not exceed the maximum allowed period.
-### Method: POST
-```
-http://localhost:8080/goscheduler/apps/revamp/bulk-action/reconcile?status=SUCCESS&start_time=2023-02-06%2010:47:00&end_time=2023-02-06%2011:50:00
-```
+**Query Parameters**:
+- `status`: (string) Status type of the schedules to fetch (e.g., `SUCCESS`).
+- `start_time`: (string) Start time of the range to fetch all schedules (e.g., `2023-02-06 10:47:00`).
+- `end_time`: (string) End time of the range to fetch all schedules (e.g., `2023-02-06 11:50:00`).
 
-### Query Params
+**Curl**:
 
-
-| Param | Description                                   | Type of Value | Example             |
-|-------|-----------------------------------------------|---------------|---------------------|
-| status  | status type of the schedules we want to fetch | string        | SUCCESS             |
-| start_time  | start time of the range to fetch all schedules | string        | 2023-02-06 10:47:00 |
-| end_time  | end time of the range to fetch all schedules  | string        | 2023-02-06 11:50:00 |
-
-### Curl
 ```bash
 curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/bulk-action/reconcile?status=SUCCESS&start_time=2023-02-06%2010:47:00&end_time=2023-02-06%2011:50:00' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json'
 ```
 
-### Sample Success Response : 200
+
+**Sample Success Response**: 200
 
 ```json
 {
@@ -843,17 +832,16 @@ curl --location --request POST 'http://localhost:8080/goscheduler/apps/revamp/bu
 }
 ```
 
-## 13. Delete Schedule API
-This API cancels a schedule based on its ID, handles different deletion scenarios, and returns the appropriate response with the deleted schedule or error information.
-On deleting a cron schedule, all the children runs will also be deleted.
+# Delete Schedule API
 
-After a particular schedule is deleted, if we run this delete schedule API again, it would give "Not found".
-### Method: DELETE
-```
-http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c
-```
+**Endpoint**: `DELETE /goscheduler/schedules/{scheduleId}`
 
-### Curl
+**Description**: This API cancels a schedule based on its ID, handling different deletion scenarios. On deleting a cron schedule, all the children future runs will also be deleted along with the recurring schedule. If a particular schedule is deleted it will return `Not found`.
+
+**Path Parameters**:
+- `scheduleId`: (string) The unique identifier for the schedule.
+
+**Curl**:
 
 ```bash
 curl --location --request DELETE 'http://localhost:8080/goscheduler/schedules/1497b35c-1a21-11ee-8689-ceaebc99522c' \
@@ -861,7 +849,7 @@ curl --location --request DELETE 'http://localhost:8080/goscheduler/schedules/14
 --header 'Accept: application/json'
 ```
 
-### Sample Success Response: 200
+**Sample Success Response**: 200
 ```json
 {
     "status": {
@@ -892,7 +880,7 @@ curl --location --request DELETE 'http://localhost:8080/goscheduler/schedules/14
 }
 ```
 
-### Sample Error Response: 404
+**Sample Error Response**: 404
 
 ```json
 {
