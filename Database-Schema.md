@@ -23,7 +23,7 @@ This keyspace contains all the data related to one-time schedules, recurring sch
 
 ## `view_schedules` (Materialized View)
 
-**Purpose**:: Provides an alternative view of the schedules. Mainly used to query schedules by schedule_id.
+**Purpose**: Provides an alternative view of the schedules. Mainly used to query schedules by schedule_id.
 
 **Primary Key**: (schedule_id, app_id, partition_id, schedule_time_group)
 
